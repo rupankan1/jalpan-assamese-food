@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JALPAN - Taste the Soul of Assam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #C41E3A;
+            --warm-beige: #F5E6D3;
+            --soft-gold: #D4AF37;
+            --white: #FFFFFF;
+            --dark-text: #2C2C2C;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--white);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary-red);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.2s ease;
+            box-shadow: 0 0 20px rgba(196, 30, 58, 0.3);
+        }
+
+        .cursor-glow {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(196, 30, 58, 0.2), transparent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.3s ease;
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--soft-gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-up 15s infinite ease-in-out;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transform: translateY(-100%);
+            animation: slideDown 0.8s ease forwards 0.5s;
+        }
+
+        @keyframes slideDown {
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--primary-red);
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(196, 30, 58, 0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--warm-beige) 0%, var(--white) 100%);
+        }
+
+        .hero-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: 
+                repeating-linear-gradient(45deg, var(--primary-red) 0, var(--primary-red) 1px, transparent 0, transparent 50%),
+                repeating-linear-gradient(-45deg, var(--primary-red) 0, var(--primary-red) 1px, transparent 0, transparent 50%);
+            background-size: 30px 30px;
+            animation: patternMove 20s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% {
+                background-position: 0 0, 0 0;
+            }
+            100% {
+                background-position: 30px 30px, -30px -30px;
+            }
+        }
+
+        .hero-3d-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            perspective: 1000px;
+        }
+
+        .floating-basket {
+            position: absolute;
+            top: 20%;
+            right: 15%;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            border-radius: 20px;
+            transform-style: preserve-3d;
+            animation: floatRotate 8s ease-in-out infinite;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes floatRotate {
+            0%, 100% {
+                transform: translateY(0) rotateY(0deg) rotateX(10deg);
+            }
+            50% {
+                transform: translateY(-30px) rotateY(180deg) rotateX(-10deg);
+            }
+        }
+
+        .floating-pitha {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--soft-gold) 0%, #DAA520 100%);
+            border-radius: 50%;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+            animation: floatPitha 6s ease-in-out infinite;
+        }
+
+        .pitha-1 {
+            top: 30%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .pitha-2 {
+            bottom: 25%;
+            right: 20%;
+            width: 100px;
+            height: 100px;
+            animation-delay: 2s;
+        }
+
+        .pitha-3 {
+            top: 60%;
+            left: 15%;
+            width: 90px;
+            height: 90px;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatPitha {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-40px) rotate(180deg);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            animation: fadeInUp 1s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content {
+            transform: translateY(30px);
+        }
+
+        .hero-title {
+            font-size: 80px;
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+            letter-spacing: 5px;
+            animation: textGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes textGlow {
+            0%, 100% {
+                text-shadow: 3px 3px 6px rgba(196, 30, 58, 0.3);
+            }
+            50% {
+                text-shadow: 3px 3px 20px rgba(196, 30, 58, 0.6);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 28px;
+            color: var(--dark-text);
+            margin-bottom: 15px;
+            font-weight: 300;
+        }
+
+        .hero-subtext {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            color: white;
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(196, 30, 58, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-red);
+            border: 2px solid var(--primary-red);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-red);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 50px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 48px;
+            text-align: center;
+            color: var(--primary-red);
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--soft-gold);
+        }
+
+        /* Bestsellers Section */
+        .bestsellers {
+            background: var(--warm-beige);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 20px 50px rgba(196, 30, 58, 0.2);
+        }
+
+        .product-image {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--soft-gold), #DAA520);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .product-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--dark-text);
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 20px;
+            color: var(--primary-red);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .about-text h3 {
+            font-size: 32px;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .gamusa-pattern {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-red) 0%, #8B0000 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(196, 30, 58, 0.3);
+        }
+
+        .gamusa-wave {
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.1) 10px,
+                rgba(255, 255, 255, 0.1) 20px
+            );
+            animation: waveMove 10s linear infinite;
+        }
+
+        @keyframes waveMove {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Pitha Animation Section */
+        .pitha-animation {
+            background: var(--warm-beige);
+            text-align: center;
+        }
+
+        .pitha-3d-model {
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+            perspective: 1000px;
+            position: relative;
+        }
+
+        .pitha-layer {
+            position: absolute;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(135deg, var(--soft-gold), #DAA520);
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: buildPitha 3s ease-in-out infinite;
+        }
+
+        .layer-1 {
+            bottom: 0;
+            animation-delay: 0s;
+        }
+
+        .layer-2 {
+            bottom: 70px;
+            width: 90%;
+            left: 5%;
+            animation-delay: 0.5s;
+        }
+
+        .layer-3 {
+            bottom: 140px;
+            width: 80%;
+            left: 10%;
+            animation-delay: 1s;
+        }
+
+        .layer-4 {
+            bottom: 210px;
+            width: 70%;
+            left: 15%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes buildPitha {
+            0%, 100% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            20%, 80% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Gift Box Section */
+        .gift-box {
+            background: white;
+            text-align: center;
+        }
+
+        .box-3d {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            perspective: 1000px;
+            position: relative;
+        }
+
+        .box-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: openBox 4s ease-in-out infinite;
+        }
+
+        .box-lid {
+            width: 300px;
+            height: 50px;
+            background: var(--primary-red);
+            position: absolute;
+            top: 0;
+            border-radius: 10px 10px 0 0;
+            transform-origin: bottom;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .box-body {
+            width: 300px;
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary-red), #8B0000);
+            position: absolute;
+            top: 50px;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .box-ribbon {
+            width: 30px;
+            height: 100%;
+            background: var(--soft-gold);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes openBox {
+            0%, 40%, 100% {
+                transform: rotateX(0deg);
+            }
+            50%, 90% {
+                transform: rotateX(-120deg);
+            }
+        }
+
+        .box-items {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            opacity: 0;
+            animation: itemsFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes itemsFloat {
+            0%, 40%, 100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(0);
+            }
+            50%, 90% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(-80px);
+            }
+        }
+
+        .box-item {
+            width: 60px;
+            height: 60px;
+            background: var(--soft-gold);
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-text) 0%, #1a1a1a 100%);
+            color: white;
+            padding: 60px 50px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: 
+                repeating-linear-gradient(45deg, var(--soft-gold) 0, var(--soft-gold) 1px, transparent 0, transparent 50%);
+            background-size: 20px 20px;
+            animation: patternGlow 5s ease-in-out infinite;
+        }
+
+        @keyframes patternGlow {
+            0%, 100% {
+                opacity: 0.05;
+            }
+            50% {
+                opacity: 0.1;
+            }
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h4 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--soft-gold);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--soft-gold);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: iconGlow 2s ease-in-out infinite;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.5);
+        }
+
+        @keyframes iconGlow {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(196, 30, 58, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(196, 30, 58, 0.6);
+            }
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 20px;
+                font-size: 14px;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .hero-subtitle {
+                font-size: 20px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-basket,
+            .floating-pitha {
+                display: none;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-glow"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">JALPAN</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#bestsellers">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gift">Gifts</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-pattern"></div>
+        <div class="hero-3d-container">
+            <div class="floating-basket"></div>
+            <div class="floating-pitha pitha-1"></div>
+            <div class="floating-pitha pitha-2"></div>
+            <div class="floating-pitha pitha-3"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">JALPAN</h1>
+            <p class="hero-subtitle">Taste the Soul of Assam</p>
+            <p class="hero-subtext">Handmade Pitha & Jalpan Delivered Across India</p>
+            <div class="cta-buttons">
+                <a href="#bestsellers" class="btn btn-primary">Shop Now</a>
+                <a href="#about" class="btn btn-secondary">Explore Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bestsellers Section -->
+    <section class="bestsellers fade-in" id="bestsellers">
+        <h2 class="section-title">Our Bestsellers</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">🥟</div>
+                <h3 class="product-name">Til Pitha</h3>
+                <p class="product-price">₹299</p>
+                <p class="product-description">Traditional sesame-filled rice cake, handmade with love and authentic Assamese recipe</p>
+                <a href="#" class="btn btn-primary">Add to Cart</a>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥥</div>
+                <h3 class="product-name">Narikol Pitha</h3>
+                <p class="product-price">₹349</p>
+                <p class="product-description">Coconut-filled delicacy wrapped in rice flour, a festival favorite</p>
+                <a href="#" class="btn btn-primary">Add to Cart</a>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍯</div>
+                <h3 class="product-name">Til Laru</h3>
+                <p class="product-price">₹249</p>
+                <p class="product-description">Sweet sesame balls with jaggery, perfect for celebrations</p>
+                <a href="#" class="btn btn-primary">Add to Cart</a>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🧺</div>
+                <h3 class="product-name">Mini Jalpan Box</h3>
+                <p class="product-price">₹599</p>
+                <p class="product-description">Assorted traditional snacks in a beautiful bamboo basket</p>
+                <a href="#" class="btn btn-primary">Add to Cart</a>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🎁</div>
+                <h3 class="product-name">Bihu Gift Box</h3>
+                <p class="product-price">₹999</p>
+                <p class="product-description">Premium festival collection with pithas, larus, and traditional sweets</p>
+                <a href="#" class="btn btn-primary">Add to Cart</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about fade-in" id="about">
+        <h2 class="section-title">Our Story</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Preserving Assamese Heritage</h3>
+                <p>JALPAN was born from a deep love for Assamese culture and traditional cuisine. Every pitha, every laru is handcrafted using recipes passed down through generations.</p>
+                <p>We source the finest ingredients from local farmers, ensuring authenticity in every bite. Our mission is to bring the warmth of Assamese hospitality to homes across India.</p>
+                <p>From Bihu celebrations to everyday cravings, JALPAN is your connection to the rich culinary heritage of Assam.</p>
+            </div>
+            <div class="gamusa-pattern">
+                <div class="gamusa-wave"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pitha Animation Section -->
+    <section class="pitha-animation fade-in">
+        <h2 class="section-title">Crafted with Love</h2>
+        <p style="text-align: center; font-size: 18px; color: #666; margin-bottom: 40px;">
+            Watch how we build each pitha, layer by layer
+        </p>
+        <div class="pitha-3d-model">
+            <div class="pitha-layer layer-1"></div>
+            <div class="pitha-layer layer-2"></div>
+            <div class="pitha-layer layer-3"></div>
+            <div class="pitha-layer layer-4"></div>
+        </div>
+    </section>
+
+    <!-- Gift Box Section -->
+    <section class="gift-box fade-in" id="gift">
+        <h2 class="section-title">Perfect Gift Boxes</h2>
+        <p style="text-align: center; font-size: 18px; color: #666; margin-bottom: 40px;">
+            Celebrate special moments with our curated gift collections
+        </p>
+        <div class="box-3d">
+            <div class="box-container">
+                <div class="box-lid">
+                    <div class="box-ribbon"></div>
+                </div>
+                <div class="box-body"></div>
+            </div>
+            <div class="box-items">
+                <div class="box-item"></div>
+                <div class="box-item"></div>
+                <div class="box-item"></div>
+            </div>
+        </div>
+        <div style="margin-top: 60px; text-align: center;">
+            <a href="#" class="btn btn-primary">Explore Gift Boxes</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-pattern"></div>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>JALPAN</h4>
+                <p>Bringing authentic Assamese flavors to your doorstep</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📱</a>
+                    <a href="#" class="social-icon">📧</a>
+                    <a href="#" class="social-icon">📷</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#bestsellers">Products</a>
+                <a href="#about">About Us</a>
+                <a href="#gift">Gift Boxes</a>
+                <a href="#">Track Order</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📞 +91 98765 43210</p>
+                <p>📧 hello@jalpan.in</p>
+                <p>📍 Guwahati, Assam</p>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Subscribe for exclusive offers and updates</p>
+                <input type="email" placeholder="Your email" style="padding: 10px; border-radius: 5px; border: none; width: 100%; margin-top: 10px;">
+                <a href="#" class="btn btn-primary" style="margin-top: 10px; width: 100%;">Subscribe</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 JALPAN. All rights reserved. Made with ❤️ in Assam</p>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorGlow = document.querySelector('.cursor-glow');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            cursorGlow.style.left = (e.clientX - 20) + 'px';
+            cursorGlow.style.top = (e.clientY - 20) + 'px';
+        });
+
+        // Floating Particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Parallax Effect for Hero
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            
+            document.querySelectorAll('.floating-pitha').forEach((pitha, index) => {
+                const speed = (index + 1) * 0.5;
+                pitha.style.transform = `translate(${moveX * speed}px, ${moveY * speed}px)`;
+            });
+
+            const basket = document.querySelector('.floating-basket');
+            if (basket) {
+                basket.style.transform = `translate(${moveX * 2}px, ${moveY * 2}px)`;
+            }
+        });
+
+        // Product Card 3D Tilt Effect
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `translateY(-15px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) rotateX(0) rotateY(0)';
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar Background on Scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.05)';
+            }
+        });
+    </script>
+</body>
+</html>
